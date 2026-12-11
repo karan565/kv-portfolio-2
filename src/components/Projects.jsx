@@ -63,7 +63,7 @@ const ProjectCard = ({
       onClick={() => handleClick(index)}>
       <div
         className="absolute top-0 left-0 z-10 bg-jetLight 
-      h-full w-full opacity-[0.8] rounded-[24px] pointer-events-none"></div>
+      h-full w-full opacity-[0.9] rounded-[24px] pointer-events-none"></div>
 
       {cover ? (
         <img
@@ -82,8 +82,11 @@ const ProjectCard = ({
               }
               : undefined
           }
-          onClick={() => {
-            if (isActive) setViewerIndex(imgIdx);
+          onClick={(event) => {
+            if (isActive) {
+              event.stopPropagation();
+              setViewerIndex(imgIdx);
+            }
           }}
           onError={() => setBroken((b) => ({ ...b, [cover]: true }))}
         />
@@ -103,8 +106,10 @@ const ProjectCard = ({
         <div className="flex items-center justify-start pr-[4.5rem]">
           <h3
             className="font-semibold font-inter w-[200px] h-[30px] 
-        whitespace-nowrap sm:text-[20px] text-[16px] text-timberWolf font-semibold tracking-normal
-        absolute z-0 lg:bottom-[7rem] lg:rotate-[-90deg] lg:origin-[0,0]
+        whitespace-nowrap text-center sm:text-[20px] text-[16px] text-timberWolf font-semibold tracking-normal
+        absolute left-1/2 -translate-x-1/2 z-0
+        lg:left-auto lg:translate-x-0 lg:text-left
+        lg:bottom-[7rem] lg:rotate-[-90deg] lg:origin-[0,0]
         leading-none z-20">
             {name}
           </h3>
@@ -113,7 +118,7 @@ const ProjectCard = ({
         <>
           {/* thumbnails — only when a project has more than one image */}
           {usable.length > 1 && (
-            <div className="absolute top-4 left-4 z-30 flex gap-2">
+            <div className="absolute top-4 left-4 right-4 z-30 flex gap-2 overflow-x-auto overscroll-x-contain">
               {usable.map((src, i) => (
                 <img
                   key={src}
@@ -123,7 +128,11 @@ const ProjectCard = ({
                     e.stopPropagation();
                     setImgIdx(i);
                   }}
-                  className={`w-12 h-12 object-cover rounded-lg cursor-pointer border-2 ${i === imgIdx ? 'border-timberWolf' : 'border-transparent opacity-70'
+                  onDoubleClick={(e) => {
+                    e.stopPropagation();
+                    setViewerIndex(i);
+                  }}
+                  className={`w-12 h-12 shrink-0 object-cover rounded-lg cursor-pointer border-2 ${i === imgIdx ? 'border-timberWolf' : 'border-transparent opacity-70'
                     }`}
                 />
               ))}
@@ -131,8 +140,9 @@ const ProjectCard = ({
           )}
 
           <div
-            className="absolute bottom-0 p-8 justify-start w-full 
-            flex-col bg-[rgba(122,122,122,0.5)] rounded-b-[24px] z-20">
+            className="absolute bottom-0 max-h-[70%] overflow-y-auto overscroll-contain p-8 justify-start w-full
+            flex-col bg-[rgba(122,122,122,0.5)] rounded-b-[24px] z-20
+            md:max-h-none md:overflow-visible">
             {repo && (
               <div className="absolute inset-0 flex justify-end m-3 pointer-events-none">
                 <div
