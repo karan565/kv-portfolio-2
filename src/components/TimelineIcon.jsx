@@ -10,9 +10,12 @@ const initialsOf = (text = '') =>
     .join('');
 
 const TimelineIcon = ({ src, label }) => (
-  <div className="flex justify-center items-center w-full h-full">
+  <div
+    className={`flex justify-center items-center w-full h-full ${
+      src ? 'rounded-full bg-white' : ''
+    }`}>
     {src ? (
-      <img src={src} alt={label} className="w-[60%] h-[60%] object-contain" />
+      <img src={src} alt={label} className="w-[90%] h-[90%] object-contain" />
     ) : (
       <span className="text-timberWolf font-semibold font-inter text-[16px] tracking-normal">
         {initialsOf(label)}

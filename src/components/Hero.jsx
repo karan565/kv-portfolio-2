@@ -6,14 +6,14 @@ import { bwmap, worldmap } from '../assets';
 const Hero = () => {
   return (
     <>
-      <div className="absolute top-0 left-0 z-0 h-[100vh] w-screen">
+      <div className="absolute top-0 left-0 z-0 h-[100vh] w-full">
         <img
           src={bwmap}
           alt="world map"
           className="w-full h-full sm:block hidden object-cover"
         />
       </div>
-      <div className="absolute top-0 left-0 z-0 h-[100vh] w-screen">
+      <div className="absolute top-0 left-0 z-0 h-[100vh] w-full">
         <img
           src={worldmap}
           alt="world map"
@@ -55,7 +55,7 @@ const Hero = () => {
             </p>
           </div>
           <div
-            className="w-screen flex flex-col items-start 
+            className="w-full flex flex-col items-start 
             justify-center sm:-ml-[3rem] xxs:mt-4"></div>
 
           <div></div>

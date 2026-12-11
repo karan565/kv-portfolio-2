@@ -22,7 +22,7 @@ export const profile = {
   name: 'Karan Vaghela',
 
   // Navbar logo. Leave `logo` empty to show `logoText` as plain text instead.
-  logo: '', // e.g. '/images/logo/logo.png'
+  logo: '', // e.g. '/images/logo/kv-logo-1.png'
   logoText: 'Karan',
 
   hero: {
@@ -59,7 +59,7 @@ export const copy = {
   projects: {
     subTitle: 'Selected Work',
     title: 'Projects.',
-    text: 'A selection of projects, with a short summary of each and links to the source code, live demos and related material. Select a card to see its details.',
+    text: '', //'A selection of projects, with a short summary of each and links to the source code, live demos and related material. Select a card to see its details.',
   },
   work: { subTitle: 'Career', title: 'Experience.' },
   education: { subTitle: 'Academic Background', title: 'Education.' },
@@ -92,12 +92,12 @@ export const technologies = [
   { name: 'TypeScript', icon: '/images/tech/typescript.png' },
   { name: 'React JS', icon: '/images/tech/reactjs.png' },
   { name: 'Node JS', icon: '/images/tech/nodejs.png' },
-  { name: 'NestJS' },
-  { name: 'Python' },
+  { name: 'NestJS', icon: '/images/tech/nestjs.png' },
+  { name: 'Python', icon: '/images/tech/python.png' },
   { name: 'PostgreSQL', icon: '/images/tech/postgresql.png' },
-  { name: 'MongoDB' },
-  { name: 'DynamoDB' },
-  { name: 'AWS' },
+  { name: 'MongoDB', icon: '/images/tech/mongodb.png' },
+  { name: 'DynamoDB', icon: '/images/tech/dynamodb.png' },
+  { name: 'AWS', icon: '/images/tech/aws.png' },
   { name: 'GraphQL', icon: '/images/tech/graphql.png' },
   { name: 'Git', icon: '/images/tech/git.png' },
   { name: 'HTML 5', icon: '/images/tech/html.png' },
@@ -140,6 +140,24 @@ export const projects = [
     links: [],
   },
   {
+    name: 'GharMandal',
+    description: `GharMandal is a multi-tenant web app that helps apartment societies collect maintenance, verify UPI payments automatically, issue PDF receipts and keep a transparent ledger. Residents pay by UPI QR, the system checks the payment, marks the bill paid and emails the receipt, and the committee sees collections, expenses and the available fund in one place, without WhatsApp groups and spreadsheets.`,
+    tags: ['react', 'nodejs', 'mui', 'express', 'prisma', 'postgresql'],
+    images: ['/images/projects/gm1.png',
+      '/images/projects/gm2.png',
+      '/images/projects/gm3.png',
+      '/images/projects/gm4.png',
+      '/images/projects/gm5.png',
+      '/images/projects/gm6.png',
+      '/images/projects/gm7.png',
+      '/images/projects/gm8.png',
+      '/images/projects/gm9.png',
+    ],
+    repo: 'https://github.com/karan565/<your-repo-name>',
+    demo: 'https://society-management-dsm.pages.dev',
+    links: [],
+  },
+  {
     name: 'The Student Care',
     description:
       'A web app designed for university purposes to enhance connectivity between admin, students, and faculty, overcoming barriers reported by the university.',
@@ -147,15 +165,6 @@ export const projects = [
     images: [],
     repo: 'https://github.com/karan565/TheStudentCare',
     demo: '',
-    links: [],
-  },
-  {
-    name: 'GharMandal',
-    description: `GharMandal is a multi-tenant web app that helps apartment societies collect maintenance, verify UPI payments automatically, issue PDF receipts and keep a transparent ledger. Residents pay by UPI QR, the system checks the payment, marks the bill paid and emails the receipt, and the committee sees collections, expenses and the available fund in one place, without WhatsApp groups and spreadsheets.`,
-    tags: ['react', 'nodejs', 'mui', 'express', 'prisma', 'postgresql'],
-    images: [],
-    repo: 'https://github.com/karan565/<your-repo-name>',
-    demo: 'https://society-management-dsm.pages.dev',
     links: [],
   },
 ];
@@ -169,7 +178,7 @@ export const experiences = [
   {
     title: 'SDE-1',
     company_name: 'MKS Digitech',
-    icon: '', // e.g. '/images/company/mks.png'
+    icon: '/images/company/mks-logo-2.png', // e.g. '/images/company/mks.png'
     iconBg: '#333333',
     date: 'May 2026 - Present',
     location: 'Ahmedabad, Gujarat',
@@ -187,7 +196,7 @@ export const experiences = [
   {
     title: 'Engineer - Level 1',
     company_name: 'York IE',
-    icon: '',
+    icon: '/images/company/yorkie-logo.png',
     iconBg: '#333333',
     date: 'Jan 2025 - Feb 2026',
     location: 'Ahmedabad, Gujarat',
@@ -214,7 +223,7 @@ export const experiences = [
   {
     title: 'Software Engineer - Intern',
     company_name: 'Pulpit Mobility',
-    icon: '',
+    icon: 'images/company/pulpit-logo.png',
     iconBg: '#333333',
     date: 'Jul 2024 - Dec 2024',
     location: 'Ahmedabad, Gujarat',
@@ -230,7 +239,7 @@ export const experiences = [
   {
     title: 'Backend Engineer - Intern',
     company_name: 'Equality Healthcare (eVitalRx)',
-    icon: '',
+    icon: 'images/company/evital-logo.png',
     iconBg: '#333333',
     date: 'Jan 2024 - Apr 2024',
     location: 'Ahmedabad, Gujarat',
@@ -248,7 +257,7 @@ export const education = [
   {
     title: 'Master of Science in Information Technology',
     institute: 'DA-IICT',
-    icon: '', // optional logo path
+    icon: 'images/logo/daiict-logo.png', // optional logo path
     iconBg: '#333333',
     date: 'Jul 2022 - May 2024',
     location: 'Gandhinagar, Gujarat',
@@ -257,7 +266,7 @@ export const education = [
   {
     title: 'Bachelor in Computer Application',
     institute: 'Gujarat University',
-    icon: '',
+    icon: 'images/logo/gu-logo.png', // optional logo path
     iconBg: '#333333',
     date: 'Jul 2019 - May 2022',
     location: 'Ahmedabad, Gujarat',

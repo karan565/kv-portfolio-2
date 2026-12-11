@@ -10,8 +10,9 @@ const Navbar = () => {
 
   return (
     <nav
-      className={`${styles.paddingX} w-full flex items-center py-2 fixed 
-      top-0 z-20 bg-flashWhite sm:opacity-[0.97] xxs:h-[12vh]`}>
+      className={`${styles.paddingX} fixed left-1 right-1
+       top-1 z-10
+      flex w-auto items-center rounded-md bg-black/60 py-2 xxs:h-[12vh]`}>
       <div className="w-full flex justify-between items-center max-w-7xl mx-auto">
         <Link
           to="/"
@@ -28,7 +29,7 @@ const Navbar = () => {
             />
           )}
           {profile.logoText && (
-            <span className="text-eerieBlack font-inter font-semibold tracking-tight sm:text-[22px] text-[20px]">
+            <span className="text-timberWolf font-inter font-semibold tracking-tight sm:text-[22px] text-[20px]">
               {profile.logoText}
             </span>
           )}
@@ -37,9 +38,8 @@ const Navbar = () => {
           {navLinks.map((nav) => (
             <li
               key={nav.id}
-              className={`${
-                active === nav.title ? 'text-french' : 'text-eerieBlack'
-              } hover:text-taupe text-[15px] font-medium font-inter 
+              className={`${active === nav.title ? 'text-french' : 'text-timberWolf'
+                } hover:text-taupe text-[15px] font-medium font-inter 
                 tracking-wide cursor-pointer nav-links`}
               onClick={() => setActive(nav.title)}>
               <a href={`#${nav.id}`}>{nav.title}</a>
@@ -48,31 +48,27 @@ const Navbar = () => {
         </ul>
 
         {/* mobile */}
-        <div className="sm:hidden flex flex-1 w-screen justify-end items-center">
+        <div className="sm:hidden flex flex-1 w-full justify-end items-center">
           {toggle ? (
             <div
-              className={`p-6 bg-flashWhite opacity-[0.98] absolute 
-                top-0 left-0 w-screen h-[100vh] z-10 menu ${
-                  toggle ? 'menu-open' : 'menu-close'
+              className={`fixed inset-0 z-30 h-[100dvh] w-full overflow-y-auto bg-black/60 p-6 menu ${
+                toggle ? 'menu-open' : 'menu-close'
                 }`}>
               <div className="flex justify-end">
                 <img
                   src={close}
                   alt="close"
-                  className="w-[22px] h-[22px] object-contain cursor-pointer"
+                  className="w-[22px] h-[22px] object-contain cursor-pointer invert"
                   onClick={() => setToggle(!toggle)}
                 />
               </div>
               <ul
-                className="list-none flex flex-col -gap-[1rem] 
-                items-start justify-end mt-[10rem] -ml-[35px]">
+                className="mt-5 flex list-none flex-col items-start gap-3">
                 {navLinks.map((nav) => (
                   <li
-                    id={nav.id}
                     key={nav.id}
-                    className={`${
-                      active === nav.title ? 'text-french' : 'text-eerieBlack'
-                    } text-[40px] font-semibold font-inter 
+                    className={`${active === nav.title ? 'text-french' : 'text-timberWolf'
+                      } text-[30px] font-semibold font-inter
                       tracking-normal cursor-pointer`}
                     onClick={() => {
                       setToggle(!toggle);
@@ -87,7 +83,7 @@ const Navbar = () => {
             <img
               src={menu}
               alt="menu"
-              className="w-[34px] h-[34px] object-contain cursor-pointer"
+              className="w-[34px] h-[34px] object-contain cursor-pointer invert"
               onClick={() => setToggle(!toggle)}
             />
           )}

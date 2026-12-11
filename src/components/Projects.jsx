@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useLayoutEffect, useRef, useState } from 'react';
 import { motion } from 'framer-motion';
 import { SectionWrapper } from '../hoc';
 import { styles } from '../styles';
@@ -24,32 +24,64 @@ const ProjectCard = ({
   const [viewerIndex, setViewerIndex] = useState(null);
   const [demoHover, setDemoHover] = useState(false);
   const [broken, setBroken] = useState({});
+  const cardRef = useRef(null);
+  const [cardSize, setCardSize] = useState({ width: 0, height: 0 });
 
   // all images from data.js (`images` list and/or single `image`), skipping broken paths
   const gallery = [].concat(images || [], image || []).filter(Boolean);
   const usable = gallery.filter((src) => !broken[src]);
   const cover = usable[Math.min(imgIdx, usable.length - 1)];
   const isActive = active === index;
+  const rotateCollapsedCover = !isActive && Boolean(cover);
+
+  useLayoutEffect(() => {
+    const card = cardRef.current;
+    if (!rotateCollapsedCover || !card) return undefined;
+
+    const updateSize = () => {
+      const { width, height } = card.getBoundingClientRect();
+      setCardSize((current) =>
+        current.width === width && current.height === height
+          ? current
+          : { width, height },
+      );
+    };
+
+    updateSize();
+    const observer = new ResizeObserver(updateSize);
+    observer.observe(card);
+    return () => observer.disconnect();
+  }, [rotateCollapsedCover]);
 
   return (
     <motion.div
+      ref={cardRef}
       variants={fadeIn('right', 'spring', index * 0.5, 0.75)}
-      className={`relative ${
-        isActive ? 'lg:flex-[3.5] flex-[10]' : 'lg:flex-[0.5] flex-[2]'
-      } flex items-center justify-center min-w-[170px] 
+      className={`relative ${isActive ? 'lg:flex-[3.5] flex-[10]' : 'lg:flex-[0.5] flex-[2]'
+        } flex items-center justify-center min-w-[170px]
       h-[420px] cursor-pointer card-shadow`}
       onClick={() => handleClick(index)}>
       <div
         className="absolute top-0 left-0 z-10 bg-jetLight 
-      h-full w-full opacity-[0.5] rounded-[24px] pointer-events-none"></div>
+      h-full w-full opacity-[0.8] rounded-[24px] pointer-events-none"></div>
 
       {cover ? (
         <img
           src={cover}
           alt={name}
-          className={`absolute w-full h-full object-cover rounded-[24px] ${
-            isActive ? 'cursor-zoom-in' : ''
-          }`}
+          className={`absolute object-cover rounded-[24px] ${rotateCollapsedCover
+              ? 'left-1/2 top-1/2 max-w-none'
+              : 'w-full h-full'
+            } ${isActive ? 'cursor-zoom-in' : ''}`}
+          style={
+            rotateCollapsedCover && cardSize.width > 0 && cardSize.height > 0
+              ? {
+                width: cardSize.height,
+                height: cardSize.width,
+                transform: 'translate(-50%, -50%) rotate(-90deg)',
+              }
+              : undefined
+          }
           onClick={() => {
             if (isActive) setViewerIndex(imgIdx);
           }}
@@ -91,9 +123,8 @@ const ProjectCard = ({
                     e.stopPropagation();
                     setImgIdx(i);
                   }}
-                  className={`w-12 h-12 object-cover rounded-lg cursor-pointer border-2 ${
-                    i === imgIdx ? 'border-timberWolf' : 'border-transparent opacity-70'
-                  }`}
+                  className={`w-12 h-12 object-cover rounded-lg cursor-pointer border-2 ${i === imgIdx ? 'border-timberWolf' : 'border-transparent opacity-70'
+                    }`}
                 />
               ))}
             </div>
