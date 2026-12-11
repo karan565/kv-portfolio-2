@@ -118,7 +118,7 @@ const ProjectCard = ({
         <>
           {/* thumbnails — only when a project has more than one image */}
           {usable.length > 1 && (
-            <div className="absolute top-4 left-4 right-4 z-30 flex gap-2 overflow-x-auto overscroll-x-contain">
+            <div className="absolute top-4 left-4 right-4 z-30 flex gap-2 overflow-x-auto">
               {usable.map((src, i) => (
                 <img
                   key={src}
@@ -140,7 +140,7 @@ const ProjectCard = ({
           )}
 
           <div
-            className="absolute bottom-0 max-h-[70%] overflow-y-auto overscroll-contain p-8 justify-start w-full
+            className="absolute bottom-0 max-h-[70%] overflow-y-auto p-8 justify-start w-full
             flex-col bg-[rgba(122,122,122,0.5)] rounded-b-[24px] z-20
             md:max-h-none md:overflow-visible">
             {repo && (
