@@ -165,7 +165,7 @@ const App = () => {
       </div>
       {!isReady && (
         <div
-          className="fixed inset-0 z-[200] flex flex-col items-center justify-center bg-black/35 text-white backdrop-blur-md"
+          className="fixed inset-0 z-[200] flex flex-col items-center justify-center bg-black/70 text-white backdrop-blur-md"
           role="status"
           aria-live="polite">
           <WanderingEyes
