@@ -51,8 +51,7 @@ const Navbar = () => {
         <div className="sm:hidden flex flex-1 w-full justify-end items-center">
           {toggle ? (
             <div
-              className={`fixed inset-0 z-30 h-[100dvh] w-full overflow-y-auto bg-black/60 p-6 menu ${
-                toggle ? 'menu-open' : 'menu-close'
+              className={`fixed inset-0 z-30 h-[100dvh] w-full overflow-y-auto bg-black/95 p-6 menu ${toggle ? 'menu-open' : 'menu-close'
                 }`}>
               <div className="flex justify-end">
                 <img
