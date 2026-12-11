@@ -67,7 +67,7 @@ const Navbar = () => {
                   <li
                     key={nav.id}
                     className={`${active === nav.title ? 'text-french' : 'text-timberWolf'
-                      } text-[30px] font-semibold font-inter
+                      } text-[25px] font-semibold font-inter
                       tracking-normal cursor-pointer`}
                     onClick={() => {
                       setToggle(!toggle);
